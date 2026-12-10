@@ -1,0 +1,264 @@
+---
+// BrandON project / case-study page template for Astro.
+// Replace the placeholder copy, image paths, links and video embed below.
+const project = {
+  title: 'Project title',
+  subtitle: 'A short line about it',
+  client: 'Client name',
+  format: 'YouTube episode',
+  myRole: 'Edit · Sound · Colour',
+  runtime: '00:00',
+  year: '2026',
+  videoUrl: '', // Add a YouTube/Vimeo embed URL, e.g. https://www.youtube.com/embed/VIDEO_ID
+  email: 'email@brandon.com',
+  bookingUrl: 'mailto:email@brandon.com?subject=Let%27s%20talk',
+  previousUrl: '#',
+  nextUrl: '#',
+  nextTitle: 'Next project title',
+};
+
+const story = [
+  { label: '01 · THE BRIEF', title: 'What they needed', body: 'Who the client is, who it was for, and what the video had to do.' },
+  { label: '02 · THE CUT', title: 'How I told it', body: 'The story choice: structure, pacing, music, the moment it turns.' },
+  { label: '03 · THE RESULT', title: 'What happened', body: 'Views, watch time, growth or client feedback. Real numbers only.' },
+];
+
+const process = [
+  { number: '01', phase: 'BREATHE-UP', title: 'Brief & research', body: 'We get clear on the audience, the objective and the story worth telling.' },
+  { number: '02', phase: 'DESCENT', title: 'Shoot & record', body: 'Capture the footage, sound and details that bring the story to life.' },
+  { number: '03', phase: 'BOTTOM TIME', title: 'The edit', body: 'Shape the story through editing, sound design, music and colour.' },
+  { number: '04', phase: 'ASCENT', title: 'Deliver & distribute', body: 'Prepare the final assets for the platforms and people they are made for.' },
+];
+
+// Replace these paths with your own images in /public/images/.
+const gallery = [
+  { src: '/images/project-still-01.jpg', alt: 'Project still one', kind: 'landscape' },
+  { src: '/images/project-still-02.jpg', alt: 'Project still two', kind: 'landscape' },
+  { src: '/images/project-still-03.jpg', alt: 'Project still three', kind: 'landscape' },
+  { src: '/images/project-outcome-01.jpg', alt: 'Project outcome one', kind: 'portrait' },
+  { src: '/images/project-outcome-02.jpg', alt: 'Project outcome two', kind: 'portrait' },
+  { src: '/images/project-outcome-03.jpg', alt: 'Project outcome three', kind: 'portrait' },
+  { src: '/images/project-outcome-04.jpg', alt: 'Project outcome four', kind: 'portrait' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={`${project.title} — a BrandON video project.`} />
+    <title>{project.title} — BrandON</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet" />
+  </head>
+  <body id="top">
+    <header class="site-header">
+      <a class="wordmark" href="/" aria-label="BrandON home">Brand<span>ON</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#process">Depth guide</a>
+        <a href="/#work">Work</a>
+        <a href="/#about">About</a>
+        <a href="/#cv">CV</a>
+        <a class="nav-cta" href={project.bookingUrl}>Let's talk</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="project-hero section-wrap">
+        <div class="eyebrow-row"><span>↓ ALL WORK</span><span>CASE 01</span></div>
+        <p class="eyebrow">A BRANDON PROJECT</p>
+        <h1>{project.title}<br /><em>{project.subtitle}</em></h1>
+        <div class="metadata">
+          <div><span>CLIENT</span><strong>{project.client}</strong></div>
+          <div><span>FORMAT</span><strong>{project.format}</strong></div>
+          <div><span>MY ROLE</span><strong>{project.myRole}</strong></div>
+          <div><span>RUNTIME</span><strong>{project.runtime}</strong></div>
+          <div><span>YEAR</span><strong>{project.year}</strong></div>
+        </div>
+        <div class="video-frame">
+          {project.videoUrl ? (
+            <iframe src={project.videoUrl} title={`${project.title} video`} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          ) : (
+            <div class="video-placeholder">
+              <span class="play-button" aria-hidden="true">▶</span>
+              <span class="video-hint">ADD YOUR VIDEO EMBED URL IN project.videoUrl</span>
+            </div>
+          )}
+        </div>
+      </section>
+
+      <section class="process-section" id="process">
+        <div class="section-inner">
+          <p class="eyebrow">↓ 085 M · HOW I WORK</p>
+          <h2>Every project is <em>a dive.</em></h2>
+          <div class="process-list">
+            {process.map((item) => (
+              <article class="process-item">
+                <p class="orange-label">{item.number} · {item.phase}</p>
+                <h3>{item.title}</h3>
+                <p class="process-copy">{item.body}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="story-section">
+        <div class="story-grid">
+          {story.map((item) => (
+            <article>
+              <p class="orange-label">{item.label}</p>
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="gallery-section">
+        <div class="gallery-heading">
+          <p class="eyebrow">STILLS &amp; OUTCOMES</p>
+          <p class="gallery-note">A closer look at the finished work.</p>
+        </div>
+        <div class="gallery-grid">
+          {gallery.map((item) => (
+            <figure class:list={["gallery-item", item.kind]}>
+              <img src={item.src} alt={item.alt} loading="lazy" />
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      <nav class="project-pagination" aria-label="Project navigation">
+        <a href={project.previousUrl}>← BACK TO WORK</a>
+        <a class="next-project" href={project.nextUrl}><span>NEXT DIVE ↗</span><strong>{project.nextTitle}</strong></a>
+      </nav>
+    </main>
+
+    <footer class="contact-footer" id="contact">
+      <div class="footer-top"><span>↓ BRANDON · GET IN TOUCH</span><span>BASED IN SOUTH AFRICA · WORKING EVERYWHERE</span></div>
+      <h2>Got a story that needs<br /><em>to go deeper?</em></h2>
+      <div class="footer-actions">
+        <a class="button-primary" href={`mailto:${project.email}`}>{project.email}</a>
+        <a class="button-secondary" href={project.bookingUrl}>Book a call ↗</a>
+      </div>
+      <div class="footer-bottom">
+        <a class="wordmark" href="/">Brand<span>ON</span></a>
+        <div class="social-links">
+          <a href="#">Instagram</a><a href="#">YouTube</a><a href="#">TikTok</a><a href="#">LinkedIn</a>
+        </div>
+        <a class="back-top" href="#top">BACK TO THE SURFACE ↑</a>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  :root {
+    --ink: #071014;
+    --deep: #0b2631;
+    --deep-2: #103541;
+    --teal: #176b70;
+    --teal-light: #2d8588;
+    --paper: #f1eee6;
+    --muted: #a9b8b8;
+    --orange: #f0522b;
+    --line: rgba(229, 239, 233, .15);
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'DM Sans', Arial, sans-serif;
+    --mono: 'DM Mono', monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--deep); color: var(--paper); font-family: var(--sans); }
+  a { color: inherit; text-decoration: none; }
+  .site-header { height: 76px; padding: 0 6vw; display: flex; align-items: center; justify-content: space-between; background: var(--teal); }
+  .wordmark { font-family: var(--serif); font-size: 20px; letter-spacing: -.06em; }
+  .wordmark span { display: inline-block; margin-left: 3px; padding: 2px 5px; background: var(--orange); color: var(--ink); font: 700 10px var(--sans); letter-spacing: 0; vertical-align: middle; }
+  .site-header nav { display: flex; align-items: center; gap: clamp(14px, 2.5vw, 34px); font: 10px var(--mono); text-transform: uppercase; letter-spacing: .04em; }
+  .site-header nav a:not(.nav-cta):hover, .social-links a:hover { color: var(--orange); }
+  .nav-cta { background: var(--orange); color: var(--ink); padding: 11px 17px; border-radius: 30px; font: 600 11px var(--sans); text-transform: none; letter-spacing: 0; }
+  .section-wrap { width: min(100% - 12vw, 1120px); margin: 0 auto; }
+  .project-hero { padding: 46px 0 76px; }
+  .eyebrow-row, .footer-top { display: flex; justify-content: space-between; color: var(--muted); font: 9px var(--mono); letter-spacing: .14em; }
+  .eyebrow { margin: 48px 0 14px; color: var(--muted); font: 9px var(--mono); letter-spacing: .2em; }
+  h1, h2, h3, p { margin-top: 0; }
+  h1, h2 { font-family: var(--serif); font-weight: 500; letter-spacing: -.055em; }
+  h1 { margin-bottom: 30px; font-size: clamp(48px, 7.5vw, 100px); line-height: .98; }
+  h1 em, h2 em { color: var(--paper); font-weight: 500; }
+  .metadata { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; padding: 22px 0 30px; border-top: 1px solid var(--line); }
+  .metadata div { display: grid; gap: 6px; }
+  .metadata span { color: var(--muted); font: 8px var(--mono); letter-spacing: .13em; }
+  .metadata strong { font-size: 11px; font-weight: 500; }
+  .video-frame { overflow: hidden; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; background: var(--teal-light); }
+  .video-frame iframe { width: 100%; height: 100%; border: 0; }
+  .video-placeholder { height: 100%; display: grid; place-items: center; position: relative; background: linear-gradient(135deg, #246f75, #398c8c); }
+  .play-button { width: 58px; height: 58px; display: grid; place-items: center; padding-left: 4px; border-radius: 50%; background: var(--paper); color: var(--deep); font-size: 17px; }
+  .video-hint { position: absolute; left: 22px; bottom: 20px; color: rgba(255,255,255,.65); font: 8px var(--mono); letter-spacing: .1em; }
+  .process-section { background: var(--deep); }
+  .section-inner { width: min(100% - 12vw, 790px); margin: 0 auto; padding: 88px 0 100px; }
+  .section-inner .eyebrow { margin: 0 0 24px; }
+  h2 { margin-bottom: 38px; font-size: clamp(46px, 6vw, 76px); line-height: .98; }
+  .process-list { border-top: 1px solid var(--line); }
+  .process-item { padding: 25px 0 27px; border-bottom: 1px solid var(--line); }
+  .orange-label { margin-bottom: 8px; color: var(--orange); font: 10px var(--mono); letter-spacing: .12em; }
+  .process-item h3 { margin-bottom: 7px; font: 500 clamp(25px, 3vw, 34px) var(--serif); letter-spacing: -.03em; }
+  .process-copy { max-width: 530px; margin-bottom: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+  .story-section { background: #10414b; padding: 62px 6vw 66px; }
+  .story-grid { width: min(100%, 1120px); margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 42px; }
+  .story-grid .orange-label { font-size: 9px; }
+  .story-grid h3 { margin-bottom: 10px; font: 500 25px var(--serif); }
+  .story-grid article > p:last-child { max-width: 310px; margin-bottom: 0; color: #d0dada; font-size: 12px; line-height: 1.55; }
+  .gallery-section { padding: 66px 6vw 72px; background: #0d303b; }
+  .gallery-heading { width: min(100%, 1120px); margin: 0 auto 20px; display: flex; align-items: end; justify-content: space-between; }
+  .gallery-heading .eyebrow { margin: 0; }
+  .gallery-note { margin: 0; color: var(--muted); font-size: 11px; }
+  .gallery-grid { width: min(100%, 1120px); margin: 0 auto; display: grid; grid-template-columns: repeat(12, 1fr); gap: 12px; }
+  .gallery-item { overflow: hidden; margin: 0; border-radius: 9px; background: #173d49; }
+  .gallery-item.landscape { grid-column: span 4; aspect-ratio: 1.35 / 1; }
+  .gallery-item.portrait { grid-column: span 3; aspect-ratio: .72 / 1; }
+  .gallery-item img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+  .gallery-item:hover img { transform: scale(1.035); }
+  .project-pagination { display: flex; align-items: center; justify-content: space-between; padding: 38px 6vw; background: var(--ink); font: 9px var(--mono); letter-spacing: .12em; }
+  .project-pagination a:first-child { color: var(--muted); }
+  .next-project { display: grid; gap: 7px; text-align: right; }
+  .next-project span { color: var(--muted); font-size: 8px; }
+  .next-project strong { font: 500 26px var(--serif); letter-spacing: -.03em; }
+  .contact-footer { padding: 48px 6vw 24px; background: #050b0e; }
+  .footer-top { padding-bottom: 32px; border-bottom: 1px solid var(--line); }
+  .contact-footer h2 { margin: 38px 0 26px; font-size: clamp(48px, 7vw, 82px); }
+  .contact-footer h2 em { color: var(--orange); }
+  .footer-actions { display: flex; gap: 10px; margin-bottom: 70px; }
+  .button-primary, .button-secondary { padding: 13px 19px; border-radius: 30px; font-size: 11px; font-weight: 600; }
+  .button-primary { background: var(--orange); color: var(--ink); }
+  .button-secondary { border: 1px solid #394247; }
+  .footer-bottom { display: grid; grid-template-columns: 1fr 2fr 1fr; align-items: center; padding-top: 20px; border-top: 1px solid var(--line); }
+  .social-links { display: flex; justify-content: center; gap: 24px; color: var(--muted); font-size: 10px; }
+  .back-top { justify-self: end; color: var(--muted); font: 8px var(--mono); letter-spacing: .1em; }
+  @media (max-width: 700px) {
+    .site-header { height: auto; min-height: 68px; padding: 16px 6vw; align-items: flex-start; }
+    .site-header nav { justify-content: flex-end; flex-wrap: wrap; gap: 10px 14px; max-width: 72%; font-size: 8px; }
+    .nav-cta { padding: 8px 12px; }
+    .project-hero { padding-top: 30px; }
+    .eyebrow { margin-top: 40px; }
+    .metadata { grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .metadata div:last-child { grid-column: span 2; }
+    .section-inner { padding: 65px 0 75px; }
+    .story-grid { grid-template-columns: 1fr; gap: 28px; }
+    .story-grid article > p:last-child { max-width: 480px; }
+    .gallery-heading { display: block; }
+    .gallery-note { margin-top: 10px; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 9px; }
+    .gallery-item.landscape, .gallery-item.portrait { grid-column: span 1; aspect-ratio: 1 / 1.1; }
+    .gallery-item.landscape:first-child { grid-column: span 2; aspect-ratio: 1.5 / 1; }
+    .project-pagination { padding: 30px 6vw; }
+    .next-project strong { font-size: 20px; }
+    .footer-top span:last-child { max-width: 45%; text-align: right; }
+    .footer-actions { margin-bottom: 48px; flex-wrap: wrap; }
+    .footer-bottom { grid-template-columns: 1fr 1fr; row-gap: 22px; }
+    .social-links { grid-column: span 2; grid-row: 2; justify-content: flex-start; flex-wrap: wrap; }
+    .back-top { grid-column: 2; grid-row: 1; }
+  }
+</style>
