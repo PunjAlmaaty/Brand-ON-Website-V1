@@ -54,105 +54,14 @@ const gallery = [
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet" />
   </head>
   <body id="top">
-    <header class="site-header">
-      <a class="wordmark" href="/" aria-label="BrandON home">Brand<span>ON</span></a>
-      <nav aria-label="Main navigation">
-        <a href="#process">Depth guide</a>
-        <a href="/#work">Work</a>
-        <a href="/#about">About</a>
-        <a href="/#cv">CV</a>
-        <a class="nav-cta" href={project.bookingUrl}>Let's talk</a>
-      </nav>
-    </header>
+    <h1>My Astro Site</h1>
+  <h1>About Me</h1>
+  <h2>... and my new Astro site!</h2>
 
-    <main>
-      <section class="project-hero section-wrap">
-        <div class="eyebrow-row"><span>↓ ALL WORK</span><span>CASE 01</span></div>
-        <p class="eyebrow">A BRANDON PROJECT</p>
-        <h1>{project.title}<br /><em>{project.subtitle}</em></h1>
-        <div class="metadata">
-          <div><span>CLIENT</span><strong>{project.client}</strong></div>
-          <div><span>FORMAT</span><strong>{project.format}</strong></div>
-          <div><span>MY ROLE</span><strong>{project.myRole}</strong></div>
-          <div><span>RUNTIME</span><strong>{project.runtime}</strong></div>
-          <div><span>YEAR</span><strong>{project.year}</strong></div>
-        </div>
-        <div class="video-frame">
-          {project.videoUrl ? (
-            <iframe src={project.videoUrl} title={`${project.title} video`} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-          ) : (
-            <div class="video-placeholder">
-              <span class="play-button" aria-hidden="true">▶</span>
-              <span class="video-hint">ADD YOUR VIDEO EMBED URL IN project.videoUrl</span>
-            </div>
-          )}
-        </div>
-      </section>
+  <p>I am working through Astro's introductory tutorial. This is the second page on my website, and it's the first one I built myself!</p>
 
-      <section class="process-section" id="process">
-        <div class="section-inner">
-          <p class="eyebrow">↓ 085 M · HOW I WORK</p>
-          <h2>Every project is <em>a dive.</em></h2>
-          <div class="process-list">
-            {process.map((item) => (
-              <article class="process-item">
-                <p class="orange-label">{item.number} · {item.phase}</p>
-                <h3>{item.title}</h3>
-                <p class="process-copy">{item.body}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section class="story-section">
-        <div class="story-grid">
-          {story.map((item) => (
-            <article>
-              <p class="orange-label">{item.label}</p>
-              <h3>{item.title}</h3>
-              <p>{item.body}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section class="gallery-section">
-        <div class="gallery-heading">
-          <p class="eyebrow">STILLS &amp; OUTCOMES</p>
-          <p class="gallery-note">A closer look at the finished work.</p>
-        </div>
-        <div class="gallery-grid">
-          {gallery.map((item) => (
-            <figure class:list={["gallery-item", item.kind]}>
-              <img src={item.src} alt={item.alt} loading="lazy" />
-            </figure>
-          ))}
-        </div>
-      </section>
-
-      <nav class="project-pagination" aria-label="Project navigation">
-        <a href={project.previousUrl}>← BACK TO WORK</a>
-        <a class="next-project" href={project.nextUrl}><span>NEXT DIVE ↗</span><strong>{project.nextTitle}</strong></a>
-      </nav>
-    </main>
-
-    <footer class="contact-footer" id="contact">
-      <div class="footer-top"><span>↓ BRANDON · GET IN TOUCH</span><span>BASED IN SOUTH AFRICA · WORKING EVERYWHERE</span></div>
-      <h2>Got a story that needs<br /><em>to go deeper?</em></h2>
-      <div class="footer-actions">
-        <a class="button-primary" href={`mailto:${project.email}`}>{project.email}</a>
-        <a class="button-secondary" href={project.bookingUrl}>Book a call ↗</a>
-      </div>
-      <div class="footer-bottom">
-        <a class="wordmark" href="/">Brand<span>ON</span></a>
-        <div class="social-links">
-          <a href="#">Instagram</a><a href="#">YouTube</a><a href="#">TikTok</a><a href="#">LinkedIn</a>
-        </div>
-        <a class="back-top" href="#top">BACK TO THE SURFACE ↑</a>
-      </div>
-    </footer>
-  </body>
+  <p>This site will update as I complete more of the tutorial, so keep checking back and see how my journey is going!</p>
+</body>
 </html>
 
 <style>
